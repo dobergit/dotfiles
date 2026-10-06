@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+
+# ┌──────────────────────────────────────────────────────────────────────────┐
+# │  SketchyBar — Raycast-style · AeroSpace                                     │
+# │  [apple] [workspaces] [front app] ....  cpu │ ram │ net │ vol │ bat   clock │
+# │  Click a stat to drop a rounded, blurred tooltip card.                      │
+# └──────────────────────────────────────────────────────────────────────────┘
+
+export CONFIG_DIR="$HOME/.config/sketchybar"
+export ITEM_DIR="$CONFIG_DIR/items"
+export PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+source "$CONFIG_DIR/colors.sh"
+source "$CONFIG_DIR/icons.sh"
+
+# Needs Regular, Medium, Semibold, Bold variants.
+export FONT="JetBrainsMono Nerd Font"
+
+source "$CONFIG_DIR/style.sh"   # helpers; must come after FONT + colors
+
+export PADDINGS=4
+export BAR_HEIGHT=34
+export ITEM_HEIGHT=24
+
+# ── Bar: flush full-width, on every display, translucent + blurred ───────────
+sketchybar --bar height=$BAR_HEIGHT \
+                 position=top \
+                 display=all \
+                 sticky=on \
+                 topmost=off \
+                 padding_right=8 \
+                 padding_left=8 \
+                 margin=0 \
+                 y_offset=0 \
+                 corner_radius=0 \
+                 blur_radius=40 \
+                 color=$BAR_COLOR \
+                 shadow=off
+
+# ── Defaults; popups styled as rounded, blurred Raycast cards ────────────────
+sketchybar --default updates=when_shown \
+                     icon.font="$FONT:Regular:13.0" \
+                     icon.color=$ICON_COLOR \
+                     icon.padding_left=$PADDINGS \
+                     icon.padding_right=$PADDINGS \
+                     label.font="$FONT:Medium:12.5" \
+                     label.color=$LABEL_COLOR \
+                     label.padding_left=$PADDINGS \
+                     label.padding_right=$PADDINGS \
+                     background.height=$ITEM_HEIGHT \
+                     background.corner_radius=7 \
+                     background.padding_left=$PADDINGS \
+                     background.padding_right=$PADDINGS \
+                     popup.background.corner_radius=11 \
+                     popup.background.border_width=1 \
+                     popup.background.border_color=$POPUP_BORDER_COLOR \
+                     popup.background.color=$POPUP_BACKGROUND_COLOR \
+                     popup.background.shadow.drawing=on \
+                     popup.background.shadow.color=0x80000000 \
+                     popup.blur_radius=50 \
+                     popup.height=26
+
+# ── Left ──────────────────────────────────────────────────────────────────────
+source "$ITEM_DIR/apple.sh"
+source "$ITEM_DIR/spaces.sh"
+source "$ITEM_DIR/front_app.sh"
+
+# ── Right (declaration order = right→left placement) ────────────────────────
+source "$ITEM_DIR/clock.sh"
+add_sep sep.clock
+source "$ITEM_DIR/battery.sh"
+source "$ITEM_DIR/volume.sh"
+add_sep sep.vol
+source "$ITEM_DIR/net.sh"
+source "$ITEM_DIR/ram.sh"
+source "$ITEM_DIR/cpu.sh"
+
+# ── Finalize ────────────────────────────────────────────────────────────────
+sketchybar --hotload on
+sketchybar --update
+
+echo "sketchybar configuration loaded."
