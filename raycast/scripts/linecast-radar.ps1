@@ -6,7 +6,7 @@
 # @raycast.packageName Linecast
 # @raycast.icon 📡
 # @raycast.argument1 { "type": "text", "placeholder": "location (optional)", "optional": true }
-# @raycast.description Precipitation radar — opens in Alacritty via linecast
+# @raycast.description Precipitation radar with temperature and wind — opens in Alacritty via linecast
 # @raycast.author Martin Bardon
 
 param([string]$Location = "")
@@ -14,7 +14,7 @@ param([string]$Location = "")
 $alacritty = "C:/Program Files/Alacritty/alacritty.exe"
 $linecast  = "C:/Users/marti/.local/bin/linecast.exe"
 
-$cmdArgs = @("radar")
+$cmdArgs = @("radar", "--layers", "temp,wind")
 if ($Location) { $cmdArgs += @("--location", $Location) }
 
 # Alacritty is a GUI-subsystem exe, so this returns at once and the window stays.
