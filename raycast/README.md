@@ -26,6 +26,9 @@ Point Raycast straight at the repo folder: **Settings → Extensions → Script 
 Directories** → `<repo>/raycast/scripts-macos`. Each `linecast-*.sh` is a header plus one line
 that hands over to `lib/linecast-window.sh`, which has no `@raycast` header and so is not listed.
 
+- **Radar Map** (`linecast-radar-map.sh`, macOS only so far) is the radar zoomed in to the region:
+  `linecast radar --zoom 2`, about 2° of latitude top to bottom instead of Radar's 6°, so towns
+  and borders are readable under the echoes.
 - linecast: `pipx install linecast` (shim at `~/.local/bin/linecast`); upgrade with
   `pipx upgrade linecast`.
 - Each command opens its own Alacritty instance (`open -na Alacritty`), windowed at 120×36 with

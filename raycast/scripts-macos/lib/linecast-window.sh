@@ -1,6 +1,6 @@
 #!/bin/bash
 # Opens one linecast app in its own Alacritty window.
-# Usage: linecast-window.sh <app> [location]
+# Usage: linecast-window.sh <app> [location] [extra linecast options...]
 # No @raycast header on purpose: Raycast lists only the linecast-*.sh files beside this folder.
 set -euo pipefail
 
@@ -13,7 +13,9 @@ if [ ! -x "$linecast" ]; then
   exit 1
 fi
 
-args=("$app")
+shift $(( $# < 2 ? $# : 2 ))
+
+args=("$app" "$@")
 if [ -n "$location" ]; then
   args+=(--location "$location")
 fi
